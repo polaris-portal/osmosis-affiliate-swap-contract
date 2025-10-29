@@ -1,7 +1,7 @@
 use cosmwasm_schema::{cw_serde, QueryResponses};
 use cosmwasm_std::{Coin, Uint128};
 use osmosis_std::types::osmosis::poolmanager::v1beta1::{
-    SwapAmountInRoute, SwapAmountInSplitRoute,
+    SwapAmountInRoute, SwapAmountInSplitRoute, SwapAmountOutRoute,
 };
 
 #[cw_serde]
@@ -22,6 +22,11 @@ pub enum ProxySwap {
         routes: Vec<SwapAmountInSplitRoute>,
         token_in_denom: String,
         token_out_min_amount: Uint128,
+    },
+    SwapExactAmountOut {
+        routes: Vec<SwapAmountOutRoute>,
+        token_out: Coin,
+        token_in_max_amount: Uint128,
     },
 }
 
